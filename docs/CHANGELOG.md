@@ -2,6 +2,13 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2026-12-15 — link live web directory in README and rename lint package (144 listed, 0 held, unchanged)
+
+Tooling/template polish (no change to `data/plugins.json` or `site-data/`):
+
+- **README:** Added a top link to the live GitHub Pages [Searchable Web Directory](https://rdmgator12.github.io/awesome-antigravity-plugins/) in `README.template.md` and regenerated `README.md`.
+- **Lint lockfile:** Renamed `.github/lint/package.json` and `.github/lint/package-lock.json` package name to `awesome-antigravity-plugins-lint`.
+
 ## 2026-12-15 — searchable static web directory on top of `site-data/` (144 listed, 0 held, unchanged)
 
 Tooling/frontend addition (no change to `data/plugins.json` or generated `README.md`/`site-data/`):

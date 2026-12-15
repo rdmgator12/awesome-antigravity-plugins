@@ -8,7 +8,7 @@
 
 **Last updated:** December 15, 2026 | **Catalog capture:** 2026-12-15 | **Plugins tracked:** 144 listed | **Categories:** 12
 
-If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-antigravity-plugins) so the next person can find it.
+**Browse interactively:** [Searchable Web Directory](https://rdmgator12.github.io/awesome-antigravity-plugins/) (instant search, category and shelf filters, one-click `agy plugin install` copy, and desktop deep links) · If this list saved you a search, [star it](https://github.com/rdmgator12/awesome-antigravity-plugins) so the next person can find it.
 
 Antigravity plugins are versioned bundles (`plugin.json`) that package reusable **skills** (`SKILL.md`), **MCP servers**, **custom subagents**, **rules**, **lifecycle hooks**, and interactive **MCP Apps / UI sidecars** into a single installable unit across the Antigravity App, Antigravity CLI (`agy`), IDE extensions, and Antigravity IDE. Install official Google plugins via `agy plugin install <plugin-id>` and partner plugins via `agy plugin install <plugin-id>@antigravity-plugins-partners`, or browse them in **Customizations → Marketplace** inside the Antigravity App.
 
