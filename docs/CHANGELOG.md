@@ -2,6 +2,13 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2026-12-15 — searchable static web directory on top of `site-data/` (144 listed, 0 held, unchanged)
+
+Tooling/frontend addition (no change to `data/plugins.json` or generated `README.md`/`site-data/`):
+
+- **Frontend (`site/`):** Added a zero-dependency static directory web app ([index.html](../site/index.html), [styles.css](../site/styles.css), [app.js](../site/app.js), [favicon.svg](../site/favicon.svg)) powered directly by `site-data/` (`index.json`, `search.json`, `categories/*.json`, `editorial.json`, `stacks.json`, `changes.json`). Features instant `/` keyboard search with weighted ranking, dynamic cross-filtered counts across publisher tiers (`G` Official Google vs Partner), all 12 categories, and all 8 official Marketplace shelves, one-click `agy plugin install` clipboard copy, `antigravity://` desktop app deep links, expandable inline plugin details with clickable keyword tags and direct permalinks, Collections, Splices (with full-bundle install command copy), Changelog view, and light/dark themes. All data renders strictly through DOM `textContent` with `https://` and `antigravity://` protocol allowlists.
+- **Deployment & CI:** Added SHA-pinned GitHub Pages workflow (`.github/workflows/pages.yml`) staging `site/` + `site-data/` into `_site/`, and added `node --check site/app.js` to `.github/workflows/main.yml`.
+
 ## 2026-12-15 — initial catalog launch and data-first pipeline (144 listed, 0 held; covers all 145 live Marketplace plugins)
 
 Initial build of `awesome-antigravity-plugins` against both official Google Antigravity Marketplace surfaces captured on `2026-12-15`:
