@@ -76,6 +76,12 @@
   display: none !important;
 }
 
+.copy-fallback {
+  position: fixed;
+  opacity: 0;
+  pointer-events: none;
+}
+
 ::selection {
   background: var(--selection-bg);
   color: var(--selection-ink);
