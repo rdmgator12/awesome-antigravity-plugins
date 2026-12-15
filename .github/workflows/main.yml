@@ -30,6 +30,8 @@ jobs:
         run: .github/lint/node_modules/.bin/awesome-lint
       - name: Lint generated split pages (when present)
         run: bash scripts/lint_category_pages.sh
+      - name: Syntax-check web directory frontend
+        run: node --check site/app.js
 
   generated-in-sync:
     runs-on: ubuntu-latest

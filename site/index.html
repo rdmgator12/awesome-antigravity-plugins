@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awesome Antigravity Plugins — Searchable Marketplace Directory</title>
+  <meta name="description" content="Search and filter all official Google and partner plugins in Google's Antigravity Marketplace, with one-click CLI install commands and desktop deep links.">
+  <meta property="og:title" content="Awesome Antigravity Plugins">
+  <meta property="og:description" content="Searchable directory of official Google and partner plugins for Google Antigravity.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to plugin directory</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" id="brand-home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="currentColor" opacity="0.1"/>
+          <ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-28 16 16)" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(28 16 16)" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
+          <polygon points="16,10 21,16 16,22 11,16" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Awesome Antigravity Plugins</span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="9" cy="9" r="6"/>
+          <path d="m13.5 13.5 4 4" stroke-linecap="round"/>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          inputmode="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Search plugins, IDs, or keywords..."
+          aria-label="Search Antigravity plugins"
+        >
+        <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="search-clear" id="search-clear" hidden aria-label="Clear search">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="top-nav" aria-label="Primary views">
+        <button type="button" class="nav-tab is-active" data-view="directory">Directory</button>
+        <button type="button" class="nav-tab" data-view="collections">Collections</button>
+        <button type="button" class="nav-tab" data-view="splices">Splices</button>
+        <button type="button" class="nav-tab" data-view="changes">Changelog</button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light or dark theme">
+          <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5"/>
+            <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M16.5 11.8A6.8 6.8 0 0 1 8.2 3.5a6.8 6.8 0 1 0 8.3 8.3Z" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a
+          class="repo-link"
+          href="https://github.com/rdmgator12/awesome-antigravity-plugins"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="View source repository on GitHub"
+        >
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 1.8a8.2 8.2 0 0 0-2.59 15.98c.41.08.56-.18.56-.39v-1.5c-2.28.5-2.76-.97-2.76-.97-.37-.95-.91-1.2-.91-1.2-.74-.5.06-.49.06-.49.82.06 1.25.84 1.25.84.73 1.25 1.91.89 2.38.68.07-.53.29-.89.52-1.1-1.82-.21-3.73-.91-3.73-4.05 0-.9.32-1.63.84-2.2-.08-.21-.36-1.04.08-2.17 0 0 .69-.22 2.25.84a7.8 7.8 0 0 1 4.1 0c1.56-1.06 2.25-.84 2.25-.84.44 1.13.16 1.96.08 2.17.52.57.84 1.3.84 2.2 0 3.15-1.91 3.84-3.74 4.04.29.26.56.76.56 1.53v2.27c0 .22.15.48.57.39A8.2 8.2 0 0 0 10 1.8Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="meta-strip">
+    <div class="meta-strip-inner">
+      <p class="meta-summary" id="meta-summary">Loading Antigravity Marketplace catalog...</p>
+      <div class="meta-links">
+        <a href="https://antigravity.google/docs/marketplace/" target="_blank" rel="noopener noreferrer">Official Marketplace Docs</a>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href="https://antigravity.google/api/marketplace" target="_blank" rel="noopener noreferrer">Upstream JSON API</a>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href="https://github.com/rdmgator12/awesome-antigravity-plugins/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell" id="app-shell">
+    <aside class="sidebar" id="filter-sidebar" aria-label="Catalog filters">
+      <div class="sidebar-header-mobile">
+        <button type="button" class="btn-secondary" id="mobile-filter-toggle" aria-expanded="false" aria-controls="sidebar-body">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 3.5h12M4 8h8M6 12.5h4" stroke-linecap="round"/>
+          </svg>
+          <span>Filters</span>
+        </button>
+        <span class="mobile-count" id="mobile-count"></span>
+      </div>
+
+      <div class="sidebar-body" id="sidebar-body">
+        <section class="filter-group">
+          <div class="filter-group-head">
+            <h2>Publisher</h2>
+            <button type="button" class="text-btn" id="reset-filters-btn" hidden>Reset all</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Filter by publisher tier">
+            <button type="button" class="seg-btn is-active" data-tier="all">All <span class="count" id="tier-all-count">–</span></button>
+            <button type="button" class="seg-btn" data-tier="google">Google <span class="badge-g-mini">G</span> <span class="count" id="tier-google-count">–</span></button>
+            <button type="button" class="seg-btn" data-tier="partner">Partner <span class="count" id="tier-partner-count">–</span></button>
+          </div>
+        </section>
+
+        <section class="filter-group">
+          <div class="filter-group-head">
+            <h2>Categories</h2>
+          </div>
+          <ul class="filter-list" id="category-list"></ul>
+        </section>
+
+        <section class="filter-group">
+          <div class="filter-group-head">
+            <h2>Marketplace Shelves</h2>
+          </div>
+          <ul class="filter-list" id="shelf-list"></ul>
+        </section>
+      </div>
+    </aside>
+
+    <main class="main" id="main-content" tabindex="-1">
+      <div id="error-banner" class="alert-error" role="alert" hidden></div>
+
+      <!-- Directory View -->
+      <section id="view-directory" aria-label="Plugin directory">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <h1 class="view-title" id="directory-heading">All plugins</h1>
+            <span class="result-count" id="result-count" aria-live="polite"></span>
+          </div>
+          <div class="toolbar-right">
+            <label class="sort-label" for="sort-select">Sort</label>
+            <select id="sort-select" class="select-input">
+              <option value="name">Name (A–Z)</option>
+              <option value="google-first">Official Google first</option>
+              <option value="newest">Recently added</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-chips" id="active-chips" hidden></div>
+
+        <section class="featured-band" id="featured-band" aria-label="Featured picks" hidden>
+          <div class="featured-head">
+            <h2>Editorial picks</h2>
+            <button type="button" class="text-btn" id="view-collections-link">Browse all collections →</button>
+          </div>
+          <div class="featured-grid" id="featured-grid"></div>
+        </section>
+
+        <div class="plugin-list" id="plugin-list" role="list">
+          <div class="skeleton-row" aria-hidden="true"></div>
+          <div class="skeleton-row" aria-hidden="true"></div>
+          <div class="skeleton-row" aria-hidden="true"></div>
+          <div class="skeleton-row" aria-hidden="true"></div>
+          <div class="skeleton-row" aria-hidden="true"></div>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h2>No matching plugins</h2>
+          <p id="empty-state-copy">Try broadening the search query or clearing active category and shelf filters.</p>
+          <button type="button" class="btn-primary" id="empty-reset-btn">Clear search and filters</button>
+        </div>
+      </section>
+
+      <!-- Collections View -->
+      <section id="view-collections" aria-label="Curated collections" hidden>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <h1 class="view-title">Curated collections</h1>
+            <span class="result-count" id="collections-count"></span>
+          </div>
+        </div>
+        <div class="collections-container" id="collections-container"></div>
+      </section>
+
+      <!-- Splices View -->
+      <section id="view-splices" aria-label="Splices" hidden>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <h1 class="view-title">Splices</h1>
+            <span class="result-count" id="splices-count"></span>
+          </div>
+        </div>
+        <p class="view-intro">Multi-plugin workflows composed for one concrete job in Antigravity. Copy the full bundle command to install every plugin in a Splice at once.</p>
+        <div class="splices-container" id="splices-container"></div>
+      </section>
+
+      <!-- Changelog View -->
+      <section id="view-changes" aria-label="Catalog changelog" hidden>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <h1 class="view-title">Catalog changes</h1>
+            <span class="result-count" id="changes-count"></span>
+          </div>
+        </div>
+        <p class="view-intro">Dated record of plugins added, renamed, or removed from the directory feed. Derived deterministically from <code>data/changes.json</code>.</p>
+        <div class="changes-container" id="changes-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Independent, community-maintained directory (CC0). Not affiliated with, endorsed by, or sponsored by Google LLC. Powered directly by static JSON from <code>site-data/</code>.</p>
+      <p class="footer-links">
+        <a href="https://github.com/rdmgator12/awesome-antigravity-plugins/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/rdmgator12/awesome-antigravity-plugins/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Sweep changelog</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/rdmgator12/awesome-claude-connectors" target="_blank" rel="noopener noreferrer">Awesome Claude Connectors</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
