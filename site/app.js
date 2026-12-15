@@ -77,12 +77,18 @@ function safeHttpsUrl(url) {
   }
 }
 
+const DEEP_LINK_RE =
+  /^antigravity:\/\/customizations\/marketplaces\/(antigravity-plugins-official|antigravity-plugins-partners)\/plugins\/[A-Za-z0-9][A-Za-z0-9_.-]*$/;
+const REL_JSON_RE = /^[a-z0-9][a-z0-9/_-]*\.json$/;
+
 function safeDeepLink(url) {
   if (typeof url !== "string") return null;
-  if (url.startsWith("antigravity://customizations/marketplaces/")) {
-    return url;
-  }
-  return null;
+  return DEEP_LINK_RE.test(url) ? url : null;
+}
+
+function safeRelJsonPath(relPath) {
+  if (typeof relPath !== "string" || relPath.includes("..") || relPath.includes("//")) return null;
+  return REL_JSON_RE.test(relPath) ? relPath : null;
 }
 
 function el(tag, attrs = {}, ...children) {
@@ -136,7 +142,12 @@ const ICONS = {
 // ---------------- Theme ----------------
 
 function initTheme() {
-  const saved = localStorage.getItem("agp-theme");
+  let saved = null;
+  try {
+    saved = localStorage.getItem("agp-theme");
+  } catch {
+    // Ignore storage failures in restricted contexts.
+  }
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
   document.documentElement.dataset.theme = theme;
@@ -171,8 +182,7 @@ async function copyText(text, triggerBtn, feedbackMsg) {
   } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
+    ta.className = "copy-fallback";
     document.body.appendChild(ta);
     ta.select();
     document.execCommand("copy");
@@ -230,9 +240,13 @@ function writeUrlState(replace = true) {
 // ---------------- Data Loading ----------------
 
 async function fetchJson(relPath) {
-  const resp = await fetch(`${state.basePath}/${relPath}`, { cache: "no-cache" });
+  const clean = safeRelJsonPath(relPath);
+  if (!clean) {
+    throw new Error(`Invalid relative JSON path: ${String(relPath)}`);
+  }
+  const resp = await fetch(`${state.basePath}/${clean}`, { cache: "no-cache" });
   if (!resp.ok) {
-    throw new Error(`HTTP ${resp.status} loading ${relPath}`);
+    throw new Error(`HTTP ${resp.status} loading ${clean}`);
   }
   return resp.json();
 }

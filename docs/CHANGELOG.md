@@ -2,6 +2,15 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2026-12-15 — security hardening for web directory, Pages workflow, and tooling (144 listed, 0 held, unchanged)
+
+Security and tooling hardening (no change to `data/plugins.json`, `README.md`, or `site-data/`):
+
+- **Web directory CSP & referrer policy:** Added `<meta http-equiv="Content-Security-Policy">` (`default-src 'self'`, no inline scripts/styles, `object-src 'none'`, `form-action 'none'`) and `<meta name="referrer" content="no-referrer">` in `site/index.html`, and moved clipboard fallback styling to `.copy-fallback` in `site/styles.css`.
+- **Frontend defensive checks:** Tightened `safeDeepLink()` in `site/app.js` to an anchored regex matching the exact Antigravity Marketplace deep-link schema, added `safeRelJsonPath()` validation in `fetchJson()`, and wrapped `localStorage.getItem()` in `initTheme()` inside `try/catch`.
+- **Pages workflow least privilege:** Scoped `pages: write` and `id-token: write` strictly to the `deploy` job in `.github/workflows/pages.yml` (`build` holds `contents: read` + `pages: read`), and aligned `SECURITY.md`.
+- **Tooling fail-closed hardening:** Removed the unverified `npx --yes` fallback from `scripts/lint_category_pages.sh` and replaced `|` with `¦` in `scripts/feed_diff.py` `md_cell()` to prevent `\\|` GFM table-cell splitting (with an updated `--selftest` assertion).
+
 ## 2026-12-15 — link live web directory in README and rename lint package (144 listed, 0 held, unchanged)
 
 Tooling/template polish (no change to `data/plugins.json` or `site-data/`):

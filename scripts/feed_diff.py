@@ -104,10 +104,10 @@ def _strip_unsafe(text):
 
 def md_cell(text, limit=100):
     """Wrap untrusted catalog text in one inert inline code span for safe GitHub issue rendering."""
-    text = _strip_unsafe(clean(text)).replace("`", "'")
+    text = _strip_unsafe(clean(text)).replace("`", "'").replace("|", "¦")
     if limit and len(text) > limit:
         text = text[: limit - 1] + "…"
-    return "`" + text.replace("|", "\\|") + "`" if text else ""
+    return f"`{text}`" if text else ""
 
 
 def table(header, rows, cap):
@@ -401,7 +401,7 @@ def selftest():
             "pluginId": "brand-new",
             "marketplace": "antigravity-plugins-partners",
             "shelf": "cloud",
-            "name": "Evil `| [x](https://evil.example) <script> @ralph #1\u202e\nnext",
+            "name": "Evil `| \\| [x](https://evil.example) <script> @user #1\u202e\nnext",
             "homepage": "https://brandnew.example/",
         },
     ]
@@ -426,9 +426,9 @@ def selftest():
     brand_rows = [ln for ln in report.splitlines() if "`brand-new`" in ln]
     assert len(brand_rows) == 1, brand_rows
     row = brand_rows[0]
-    assert row.startswith("| `Evil '\\| [x](https://evil.example)")
-    # Every non-empty cell in the hostile row is a single inert code span (even number of backticks)
-    assert row.count("`") % 2 == 0 and "`Evil '" in row
+    assert row.startswith("| `Evil '¦ \\¦ [x](https://evil.example)")
+    # Exact 6-column table row (7 pipe delimiters) and even backtick count prove zero table/span breakout
+    assert row.count("|") == 7 and row.count("`") % 2 == 0 and "`Evil '" in row
     print("  ok  hostile catalog text is BiDi-stripped and confined inside inert code spans")
 
     # Verify issue-body size cap triggers row halving cleanly
