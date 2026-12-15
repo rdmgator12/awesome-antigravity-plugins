@@ -1,0 +1,23 @@
+name: Report a dead or wrong link
+description: Report a 404, redirect to an unrelated site, or outdated plugin URL (for actively malicious links, use private Security Advisories).
+labels: ["link-rot"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name and ID
+      placeholder: Example Plugin (example-plugin)
+    validations:
+      required: true
+  - type: input
+    id: current_url
+    attributes:
+      label: Current listed URL
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and suggested replacement URL (if known)
+    validations:
+      required: true

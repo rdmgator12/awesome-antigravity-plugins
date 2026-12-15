@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.github/lint/node_modules/
+feed-diff.md
+feed-diff-full.md

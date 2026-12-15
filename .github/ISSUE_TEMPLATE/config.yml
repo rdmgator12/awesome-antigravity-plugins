@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a harmful link privately
+    url: https://github.com/rdmgator12/awesome-antigravity-plugins/security/advisories/new
+    about: A listed link serves malware, credential phishing, or a scam, or its domain changed hands. This report is private.

@@ -1,0 +1,41 @@
+name: Add or graduate a plugin
+description: Request adding a newly published Antigravity Marketplace plugin or graduating a held entry.
+labels: ["add-plugin"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name
+      placeholder: Example Plugin
+    validations:
+      required: true
+  - type: input
+    id: plugin_id
+    attributes:
+      label: Marketplace plugin ID
+      description: Exact ID used with `agy plugin install <plugin_id>`.
+      placeholder: example-plugin
+    validations:
+      required: true
+  - type: dropdown
+    id: marketplace
+    attributes:
+      label: Marketplace
+      options:
+        - antigravity-plugins-official
+        - antigravity-plugins-partners
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Verified canonical URL
+      description: Official product documentation or plugin repository URL that names the plugin.
+      placeholder: https://example.com/docs/antigravity
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Suggested category, description, and use case
+      placeholder: Short neutral description and 1-3 concrete tasks in Antigravity.

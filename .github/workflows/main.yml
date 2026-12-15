@@ -1,0 +1,55 @@
+name: Lint
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  awesome-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .github/lint/package-lock.json
+      - name: Install integrity-locked awesome-lint
+        run: npm ci --prefix .github/lint --ignore-scripts
+      - name: Lint README.md
+        run: .github/lint/node_modules/.bin/awesome-lint
+      - name: Lint generated split pages (when present)
+        run: bash scripts/lint_category_pages.sh
+
+  generated-in-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Prove README validator on planted hostile entries
+        run: python3 scripts/generate_readme.py --selftest
+      - name: Verify generated Markdown matches data/plugins.json
+        run: python3 scripts/generate_readme.py --check
+      - name: Prove site-data id, changelog, editorial, and Splice checks
+        run: python3 scripts/export_site_data.py --selftest
+      - name: Verify site-data/ matches data/plugins.json
+        run: python3 scripts/export_site_data.py --check
+      - name: Verify no listed URL looks like a misspelling of its name
+        run: python3 scripts/name_url_check.py --selftest
+      - name: Prove Marketplace feed matcher and report sanitization
+        run: python3 scripts/feed_diff.py --selftest

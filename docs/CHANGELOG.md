@@ -1,0 +1,22 @@
+# Changelog
+
+Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
+
+## 2026-12-15 — initial catalog launch and data-first pipeline (144 listed, 0 held; covers all 145 live Marketplace plugins)
+
+Initial build of `awesome-antigravity-plugins` against both official Google Antigravity Marketplace surfaces captured on `2026-12-15`:
+
+- **Marketplace API (`https://antigravity.google/api/marketplace`):** **145** plugins (`antigravity-plugins-official` 29, `antigravity-plugins-partners` 116) across 8 official shelves (`developer-tools` 59, `business` 30, `build-with-google` 17, `productivity` 11, `design` 9, `cloud` 7, `science` 6, `google-workspace` 6).
+- **Marketplace Web Docs (`https://antigravity.google/docs/marketplace.md`):** **145** plugin deep links (100% parity with API; 0 API-only, 0 docs-only).
+- **Listed entries:** **144** across 12 curated semantic categories (`Google Workspace` 6, `Build with Google` 17, `Science` 6, `Cloud and Deployment` 8, `Databases and Data` 5, `Design and Creative` 10, `Developer Tools` 25, `Legal` 19, `Marketing and Business` 15, `Observability and Monitoring` 9, `Productivity and Knowledge` 14, `Security and Identity` 10), preserving exact upstream `shelf`, `marketplace`, `plugin_id`, `repository`, `author`, and `keywords` fields in `data/plugins.json` and `site-data/`.
+- **Regional fold:** `Solve Intelligence (US)` (`solve-us`) and `Solve Intelligence (EU)` (`solve-eu`) share identical descriptions and homepage (`https://www.solveintelligence.com/`) and are folded into a single **Solve Intelligence** entry with `"alternate_plugin_ids": ["solve-eu"]`.
+
+**Live URL verification.** All 262 candidate URLs (`homepage`, `repository`, and official fallback links for the 20 entries omitting both in the API) were fetched directly with strict TLS verification on `2026-12-15`:
+- Every listed entry points to a live HTTP `200` verified URL (`144/144`).
+- 8 partner homepages returning non-200 (`boardwise` 405, `levels-fyi` 405, `notion` 404, `spacefast` 403, `wordpress` 403, and `zoho.com` Books/Desk/Projects SSL chain errors) and 3 generic parent portals (`courtlistener`, `ping-identity-pingone`, `sonarqube`) were pointed to their live HTTP `200` official GitHub plugin repositories.
+- Official Google plugins without API homepages link to verified Google product, Build with Google guide, official DeepMind repository, or official Antigravity Marketplace deep-link pages (`200`).
+- Zero unverified near-miss domains (`name_url_check.py --selftest`: 0 flagged across 144 listings).
+
+**Architecture & tooling.** Stdlib-only Python pipeline (`scripts/generate_readme.py`, `scripts/export_site_data.py`, `scripts/name_url_check.py`, `scripts/feed_diff.py`) with self-proving `--selftest` suites, single-page README mode with automatic split-category and `HELD.md` scaling support, dynamic featured Splice rendering from `docs/stacks/`, normalized-URL + `plugin_id` rename tracking in `data/changes.json`, integrity-locked `awesome-lint@2.3.0`, and SHA-pinned GitHub Actions (`main.yml`, `feed-diff.yml`, `linkcheck.yml`).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest` (plus offline diff against the 2026-12-15 capture showing 0 candidate adds, 0 removals, and 0 drift), `.github/lint/node_modules/.bin/awesome-lint`, and `bash scripts/lint_category_pages.sh` all pass.

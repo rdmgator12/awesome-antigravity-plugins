@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="Awesome Antigravity Plugins">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#111936"/>
+      <stop offset="100%" stop-color="#1a1638"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4da3ff"/>
+      <stop offset="55%" stop-color="#6ee7f9"/>
+      <stop offset="100%" stop-color="#b48cff"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4da3ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#b48cff" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" fill="url(#bg)"/>
+  <g transform="translate(76, 66)">
+    <ellipse cx="74" cy="74" rx="68" ry="26" transform="rotate(-28 74 74)" fill="none" stroke="url(#ring)" stroke-width="2.5" opacity="0.75"/>
+    <ellipse cx="74" cy="74" rx="68" ry="26" transform="rotate(28 74 74)" fill="none" stroke="url(#ring)" stroke-width="2.5" opacity="0.5"/>
+    <circle cx="74" cy="74" r="24" fill="none" stroke="url(#accent)" stroke-width="3"/>
+    <polygon points="74,56 90,74 74,92 58,74" fill="url(#accent)"/>
+    <circle cx="132" cy="43" r="6" fill="#6ee7f9"/>
+    <circle cx="16" cy="105" r="5.5" fill="#4da3ff"/>
+    <circle cx="128" cy="104" r="5" fill="#b48cff"/>
+  </g>
+  <text x="274" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="700" fill="#f3f6fc">Awesome Antigravity</text>
+  <text x="274" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="300" fill="url(#accent)">Plugins</text>
+  <text x="274" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="500" fill="#94a3c4" letter-spacing="2.2">OFFICIAL &amp; PARTNER PLUGINS FOR GOOGLE ANTIGRAVITY</text>
+</svg>

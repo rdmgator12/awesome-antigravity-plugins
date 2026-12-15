@@ -1,0 +1,25 @@
+name: Field report
+description: Share real-world notes from running a plugin or Splice workflow in Antigravity App, CLI, or an IDE extension.
+labels: ["field-report"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Plugin(s) or Splice tested
+      placeholder: Firebase + Chrome DevTools + Sentry
+    validations:
+      required: true
+  - type: input
+    id: surface
+    attributes:
+      label: Antigravity surface
+      placeholder: Antigravity App / agy CLI / VS Code extension
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: What worked, what broke, and setup gotchas
+      description: Be concrete about auth setup, MCP tool behavior, permissions, and results.
+    validations:
+      required: true

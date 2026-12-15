@@ -1,0 +1,3 @@
+# Link-checker ignore list — anchored regexes with escaped dots only.
+# Add a domain only after confirming a live HTTP 200 (or real browser content)
+# across multiple failed GitHub Actions runner checks.
