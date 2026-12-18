@@ -150,6 +150,24 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-18",
+      "added": [
+        "algolia-docsearch",
+        "alize",
+        "designkit",
+        "framer",
+        "gc-ai",
+        "lawstronaut-legal-research",
+        "learnosity-build-aide",
+        "matrixify",
+        "mint",
+        "mozark",
+        "tiiny-host"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }
