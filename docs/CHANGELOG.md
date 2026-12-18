@@ -2,6 +2,12 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2026-12-18 — second Splice (`Design, verify, and share a live web prototype`)
+
+Added the second curated Splice in `docs/stacks/2026-12-18-design-verify-share-prototype.md` highlighting three newly listed December 18 plugins alongside `Chrome DevTools` (**Stitch Design**, **Algolia DocSearch**, **Chrome DevTools**, and **Tiiny Host**), and regenerated `README.md` (featured Splice callout) and `site-data/stacks.json`. Catalog counts unchanged (`161` listed, `0` held).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `.github/lint/node_modules/.bin/awesome-lint`, and `bash scripts/lint_category_pages.sh` all pass.
+
 ## 2026-12-18 — GOOGLE_OFFICIAL allowlist update and official marketplace sync (161 listed, 0 held; covers all 162 live Marketplace plugins)
 
 Maintainer allowlist update in `scripts/generate_readme.py` (`GOOGLE_OFFICIAL`) paired with the corresponding `antigravity-plugins-official` catalog changes (stacked on `sweep/2026-12-18-marketplace-diff-5`; `capture_date` updated to `2026-12-18`):
