@@ -2,6 +2,17 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2026-12-18 — GOOGLE_OFFICIAL allowlist update and official marketplace sync (161 listed, 0 held; covers all 162 live Marketplace plugins)
+
+Maintainer allowlist update in `scripts/generate_readme.py` (`GOOGLE_OFFICIAL`) paired with the corresponding `antigravity-plugins-official` catalog changes (stacked on `sweep/2026-12-18-marketplace-diff-5`; `capture_date` updated to `2026-12-18`):
+
+- **`GOOGLE_OFFICIAL` allowlist (`scripts/generate_readme.py`):** Removed `robotics`; added `earth-science`, `human-robot-interaction`, `robotics-hardware-design`, `robotics-overview`, `robotics-planning-and-control`, `robotics-simulation`, and `stitch` (35 official plugins total). No validation rules or selftests weakened.
+- **Added (7 official plugins in `Build with Google`, 17 → 23):** **Earth Science** (`earth-science`), **Human-Robot Interaction** (`human-robot-interaction`), **Robotics Hardware Design** (`robotics-hardware-design`), **Robotics Overview** (`robotics-overview`), **Robotics Planning & Control** (`robotics-planning-and-control`), **Robotics Simulation (MuJoCo)** (`robotics-simulation`), and **Stitch Design** (`stitch`).
+- **Removed (1 official plugin, two-surface rule):** **Robotics** (`robotics`) is absent from both `api/marketplace` and `docs/marketplace.md` after `google-deepmind/robotics-antigravity-plugin` split into the 5 sub-plugins above. Zero references remained in `data/editorial.json` or `docs/stacks/`.
+- **Live surface parity:** Both `https://antigravity.google/api/marketplace` and `https://antigravity.google/docs/marketplace.md` report **162** plugins (`antigravity-plugins-official` 35, `antigravity-plugins-partners` 127) with 0 parity mismatches (`solve-us`/`solve-eu` remain folded into one listing, giving 161 listed entries and 0 held).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `python3 scripts/feed_diff.py` (0 candidate adds, 0 removals, 0 drift), `.github/lint/node_modules/.bin/awesome-lint`, and `bash scripts/lint_category_pages.sh` all pass.
+
 ## 2026-12-18 — partner marketplace sweep (155 listed, 0 held; +11 partner plugins)
 
 Data-only sweep adding 11 verified `antigravity-plugins-partners` plugins from the 2026-12-18 Marketplace diff (`capture_date` remains `2026-12-15` pending the separate `GOOGLE_OFFICIAL` allowlist PR for official plugins; `last_updated` set to `December 18, 2026`):

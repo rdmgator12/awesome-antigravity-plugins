@@ -1,7 +1,7 @@
 {
   "meta": {
     "last_updated": "December 18, 2026",
-    "capture_date": "2026-12-15",
+    "capture_date": "2026-12-18",
     "render": {
       "category_counts": true,
       "subcategory_headings": true,
@@ -216,6 +216,18 @@
       ]
     },
     {
+      "name": "Earth Science",
+      "plugin_id": "earth-science",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://antigravity.google/docs/marketplace/?plugin=earth-science",
+      "category": "Build with Google",
+      "description": "Provides earth science analysis tools including AlphaEarth Foundations satellite embeddings, Earth Engine geospatial workflows, and the interactive AlphaEarth Viewer.",
+      "use_case": "Exploring AlphaEarth Foundations satellite embeddings across a region, building a Google Earth Engine geospatial analysis workflow, or inspecting planetary layers in the interactive viewer.",
+      "author": "Google"
+    },
+    {
       "name": "Elephant-Goldfish Model",
       "plugin_id": "egm",
       "marketplace": "antigravity-plugins-official",
@@ -401,6 +413,26 @@
       ]
     },
     {
+      "name": "Human-Robot Interaction",
+      "plugin_id": "human-robot-interaction",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin/tree/main/plugins/human_robot_interaction",
+      "category": "Build with Google",
+      "description": "Provides human-robot interaction skills for expressive robot gestures, video-guided gesture imitation in MuJoCo, and social robotics workflows.",
+      "use_case": "Retargeting a gesture from a reference video onto a robot in MuJoCo, authoring expressive social-robotics motion sequences, or iterating on gesture timing in simulation.",
+      "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "author": "Google",
+      "keywords": [
+        "robotics",
+        "hri",
+        "human-robot-interaction",
+        "gestures",
+        "social-robotics"
+      ]
+    },
+    {
       "name": "Looker",
       "plugin_id": "looker",
       "marketplace": "antigravity-plugins-official",
@@ -435,23 +467,119 @@
       ]
     },
     {
-      "name": "Robotics",
-      "plugin_id": "robotics",
+      "name": "Robotics Hardware Design",
+      "plugin_id": "robotics-hardware-design",
       "marketplace": "antigravity-plugins-official",
       "shelf": "build-with-google",
       "marker": "G",
-      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin/tree/main/plugins/robotics_hardware_design",
       "category": "Build with Google",
-      "description": "Bundles agentic robotics skills for 3D perception, collision-free motion planning, visual servoing, robot bring-up, sim-to-real transfer, and MuJoCo physics simulation.",
-      "use_case": "Planning a collision-free manipulator trajectory in MuJoCo, auditing a SimReady 3D asset, or iterating on a visuomotor control loop before hardware deployment.",
+      "description": "Supports designing, verifying, and building 3D-printable robot tools, fixtures, scenes, and articulated desktop robots in MuJoCo with fail-early checks and hobbyist build packs.",
+      "use_case": "Designing a 3D-printable gripper or fixture in MuJoCo, running fail-early geometry checks before printing, or assembling a hobbyist build pack for an articulated desktop robot.",
+      "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "author": "Google",
+      "keywords": [
+        "robotics",
+        "hardware-design",
+        "cad",
+        "3d-printing",
+        "codesign",
+        "mujoco"
+      ]
+    },
+    {
+      "name": "Robotics Overview",
+      "plugin_id": "robotics-overview",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin/tree/main/plugins/robotics_overview",
+      "category": "Build with Google",
+      "description": "Offers an overview and routing guide for the Antigravity Robotics plugin suite and companion CAD and Simulation plugin, plus a skill for packaging and sharing robotics demos.",
+      "use_case": "Selecting which Antigravity Robotics plugins fit a simulation or hardware task, checking companion CAD and Simulation dependencies, or packaging a robotics demo to share.",
+      "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "author": "Google",
+      "keywords": [
+        "robotics",
+        "overview",
+        "mujoco",
+        "sim2real",
+        "manipulation",
+        "simulation"
+      ]
+    },
+    {
+      "name": "Robotics Planning & Control",
+      "plugin_id": "robotics-planning-and-control",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin/tree/main/plugins/robotics_planning_and_control",
+      "category": "Build with Google",
+      "description": "Covers bring-up, calibration, 3D localization, inverse kinematics, collision-free motion planning, visual servoing, pick-and-place, live REPL control, and safety rules for real and simulated robots.",
+      "use_case": "Calibrating cameras and bringing up a supported robot arm, planning a collision-free pick-and-place trajectory with inverse kinematics, or testing visual servoing in a live REPL under safety rules.",
+      "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "author": "Google",
+      "keywords": [
+        "robotics",
+        "planning",
+        "control",
+        "manipulation",
+        "calibration",
+        "bringup",
+        "perception",
+        "motion-planning",
+        "visual-servoing",
+        "pick-and-place"
+      ]
+    },
+    {
+      "name": "Robotics Simulation (MuJoCo)",
+      "plugin_id": "robotics-simulation",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin/tree/main/plugins/robotics_simulation",
+      "category": "Build with Google",
+      "description": "Enables building and inspecting live MuJoCo Studio simulations, authoring and auditing 3D assets in Blender, running system identification, training GPU RL policies, and stress-testing sim-to-real controllers.",
+      "use_case": "Inspecting a live MuJoCo Studio scene while auditing Blender 3D assets, fitting dynamics parameters via system identification, or training and stress-testing a GPU RL controller for sim-to-real transfer.",
       "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
       "author": "Google",
       "keywords": [
         "robotics",
         "mujoco",
+        "simulation",
+        "mujoco-studio",
         "sim2real",
-        "manipulation",
-        "simulation"
+        "rl",
+        "sysid",
+        "assets"
+      ]
+    },
+    {
+      "name": "Stitch Design",
+      "plugin_id": "stitch",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://stitch.google.com/docs",
+      "category": "Build with Google",
+      "description": "Provides an AI design agent and live 2D canvas in Antigravity that turns prompts or running apps into UI screens, DESIGN.md design systems, 16:9 decks, visual boards, and frontend code.",
+      "use_case": "Generating UI screens and frontend code from a prompt or running app, maintaining a portable DESIGN.md design system, or assembling a 16:9 deck and visual board on the canvas.",
+      "author": "Google Stitch Team",
+      "keywords": [
+        "stitch",
+        "design",
+        "ui",
+        "ux",
+        "canvas",
+        "mockup",
+        "wireframe",
+        "prototype",
+        "design-system",
+        "design-md",
+        "design-to-code",
+        "code-to-design"
       ]
     },
     {

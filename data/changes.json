@@ -168,6 +168,22 @@
       ],
       "removed": [],
       "renamed": []
+    },
+    {
+      "date": "2026-12-18",
+      "added": [
+        "earth-science",
+        "human-robot-interaction",
+        "robotics-hardware-design",
+        "robotics-overview",
+        "robotics-planning-control",
+        "robotics-simulation-mujoco",
+        "stitch-design"
+      ],
+      "removed": [
+        "robotics"
+      ],
+      "renamed": []
     }
   ]
 }
