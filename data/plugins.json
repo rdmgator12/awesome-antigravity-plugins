@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "December 15, 2026",
+    "last_updated": "December 18, 2026",
     "capture_date": "2026-12-15",
     "render": {
       "category_counts": true,
@@ -640,6 +640,26 @@
       ]
     },
     {
+      "name": "Tiiny Host",
+      "plugin_id": "tiiny-host",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "cloud",
+      "marker": null,
+      "url": "https://tiiny.host/",
+      "category": "Cloud and Deployment",
+      "description": "Publishes HTML pages, PDFs, images, and static-site archives as live Tiiny Host websites with shareable links and manages existing sites.",
+      "use_case": "Publishing a generated HTML prototype to a shareable URL, updating a hosted static site archive, or listing and removing existing Tiiny Host deployments.",
+      "repository": "https://github.com/Tiiny-Host/skills",
+      "author": "Tiiny Labs Limited",
+      "keywords": [
+        "tiiny host",
+        "tiiny.host",
+        "tiiny",
+        "publish",
+        "hosting"
+      ]
+    },
+    {
       "name": "Vercel",
       "plugin_id": "vercel-plugin",
       "marketplace": "antigravity-plugins-partners",
@@ -846,6 +866,26 @@
       ]
     },
     {
+      "name": "Designkit",
+      "plugin_id": "designkit",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "design",
+      "marker": null,
+      "url": "https://www.designkit.com/",
+      "category": "Design and Creative",
+      "description": "Generates product images, marketing visuals, videos, and presentations through a connected Designkit account, with iterative revisions and presentation file exports.",
+      "use_case": "Generating marketplace product imagery from a source photo, revising a marketing visual inside the same design session, or exporting a presentation deck.",
+      "repository": "https://github.com/Meitu-Designkit/designkit-antigravity-plugin",
+      "author": "Designkit",
+      "keywords": [
+        "design",
+        "ecommerce",
+        "marketing",
+        "presentations",
+        "video"
+      ]
+    },
+    {
       "name": "Figma",
       "plugin_id": "figma",
       "marketplace": "antigravity-plugins-partners",
@@ -863,6 +903,27 @@
         "mcp",
         "ui",
         "code-connect"
+      ]
+    },
+    {
+      "name": "Framer",
+      "plugin_id": "framer",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "design",
+      "marker": null,
+      "url": "https://github.com/framer/agent-plugins",
+      "category": "Design and Creative",
+      "description": "Reads, designs, updates, and publishes Framer websites and CMS content from a project URL via MCP.",
+      "use_case": "Adding a new landing-page section to an existing Framer project, updating CMS collection items from structured notes, or publishing site edits.",
+      "repository": "https://github.com/framer/agent-plugins",
+      "author": "Framer",
+      "keywords": [
+        "framer",
+        "website",
+        "design",
+        "cms",
+        "no-code",
+        "mcp"
       ]
     },
     {
@@ -927,6 +988,25 @@
         "glb",
         "fbx",
         "game-assets"
+      ]
+    },
+    {
+      "name": "Mint",
+      "plugin_id": "mint",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://mint.gg/guides/connect-mint-to-antigravity",
+      "category": "Design and Creative",
+      "description": "Connects to Mint via MCP to generate 3D models, worlds, materials, and asset packs, inspect projects, and retrieve finished GLB assets.",
+      "use_case": "Generating a static GLB prop from a text prompt or reference image, inspecting existing Mint projects, or downloading finished 3D assets into a workspace.",
+      "repository": "https://github.com/mintdotgg/mint-antigravity-plugin",
+      "author": "Mint",
+      "keywords": [
+        "3d",
+        "models",
+        "glb",
+        "three-js"
       ]
     },
     {
@@ -1050,6 +1130,26 @@
         "stories",
         "ads",
         "social-media"
+      ]
+    },
+    {
+      "name": "Algolia DocSearch",
+      "plugin_id": "algolia-docsearch",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://docsearch.algolia.com/docs/mcp/overview/",
+      "category": "Developer Tools",
+      "description": "Searches current public developer documentation for libraries, frameworks, SDKs, and APIs via MCP and returns relevant excerpts with source links.",
+      "use_case": "Checking updated API parameters for a framework before coding, pulling a cited configuration excerpt from official docs, or verifying SDK migration notes.",
+      "repository": "https://github.com/algolia/docsearch",
+      "author": "Algolia",
+      "keywords": [
+        "documentation",
+        "mcp",
+        "algolia",
+        "docsearch",
+        "developer-docs"
       ]
     },
     {
@@ -1297,6 +1397,68 @@
         "test-automation",
         "qa",
         "mcp"
+      ]
+    },
+    {
+      "name": "Learnosity Build Aide",
+      "plugin_id": "learnosity-build-aide",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://help.learnosity.com/hc/en-us/sections/39503070619933",
+      "category": "Developer Tools",
+      "description": "Provides read-only MCP access to Learnosity documentation, API references, and integration skills with source citations for building assessment integrations.",
+      "use_case": "Verifying Learnosity API parameters against cited reference docs, scaffolding an assessment integration with bundled skills, or troubleshooting configuration options.",
+      "repository": "https://github.com/Learnosity/learnosity-antigravity-plugin-mcp",
+      "author": "Learnosity",
+      "keywords": [
+        "learnosity",
+        "mcp",
+        "assessment",
+        "developer-tools",
+        "api-integration"
+      ]
+    },
+    {
+      "name": "Matrixify",
+      "plugin_id": "matrixify",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://matrixify.app/documentation/matrixify-mcp-server/",
+      "category": "Developer Tools",
+      "description": "Connects to the Matrixify MCP server to bulk import, export, update, and migrate Shopify store data.",
+      "use_case": "Running a bulk product catalog export from Shopify, preparing an update job for store records, or coordinating a store data migration through Matrixify.",
+      "repository": "https://github.com/itissible/matrixify-ai-plugins",
+      "author": "ITissible SIA",
+      "keywords": [
+        "shopify",
+        "export",
+        "import",
+        "migration",
+        "ecommerce"
+      ]
+    },
+    {
+      "name": "Mozark",
+      "plugin_id": "mozark",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://mozark.ai/",
+      "category": "Developer Tools",
+      "description": "Generates, runs, and debugs mobile app tests on real Android and iOS devices, manages test cases, and returns AI root-cause analysis on failures.",
+      "use_case": "Creating test cases from app requirements, running automated suites on real Android or iOS devices, or reviewing failure root-cause analysis after a test run.",
+      "repository": "https://github.com/mozarkai/mcp-server",
+      "author": "Mozark",
+      "keywords": [
+        "testing",
+        "test-automation",
+        "qa",
+        "mobile-testing",
+        "appium",
+        "playwright",
+        "test-management"
       ]
     },
     {
@@ -1617,6 +1779,33 @@
       ]
     },
     {
+      "name": "Alizé",
+      "plugin_id": "alize",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://alize.eu/",
+      "category": "Legal",
+      "description": "Searches, reads, and cites official legislation, case law, and regulatory texts from the European Union, Luxembourg, Belgium, Spain, and France.",
+      "use_case": "Tracing an EU directive to national implementing legislation, pulling a cited Luxembourg or French court decision, or verifying regulatory text before drafting a memo.",
+      "repository": "https://github.com/alize-eu/alize-antigravity-plugin",
+      "author": "Alizé",
+      "keywords": [
+        "legal",
+        "law",
+        "legal-research",
+        "legislation",
+        "case-law",
+        "regulation",
+        "compliance",
+        "european-union",
+        "luxembourg",
+        "belgium",
+        "spain",
+        "france"
+      ]
+    },
+    {
       "name": "BoardWise",
       "plugin_id": "boardwise",
       "marketplace": "antigravity-plugins-partners",
@@ -1716,6 +1905,25 @@
       ]
     },
     {
+      "name": "GC AI",
+      "plugin_id": "gc-ai",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://gc.ai/",
+      "category": "Legal",
+      "description": "Connects a GC AI workspace for in-house legal teams to answer document-grounded questions, draft contracts and memos, review and redline agreements, and run team playbooks.",
+      "use_case": "Redlining a vendor MSA against a legal team playbook, drafting an internal compliance memo grounded in workspace files, or answering contract questions from uploaded agreements.",
+      "repository": "https://github.com/GC-AI-Inc/gc-ai-antigravity-plugin",
+      "author": "GC AI",
+      "keywords": [
+        "legal",
+        "contracts",
+        "research",
+        "gc-ai"
+      ]
+    },
+    {
       "name": "Harvey",
       "plugin_id": "harvey",
       "marketplace": "antigravity-plugins-partners",
@@ -1756,6 +1964,27 @@
         "documents",
         "legal",
         "q&a"
+      ]
+    },
+    {
+      "name": "Lawstronaut Legal Research",
+      "plugin_id": "lawstronaut",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://lawstronaut.com/mcp",
+      "category": "Legal",
+      "description": "Searches legislation, regulations, and court decisions across jurisdictions and retrieves source legal documents via MCP.",
+      "use_case": "Looking up statutory provisions across multiple jurisdictions, retrieving a court decision source document, or checking regulatory references during legal research.",
+      "repository": "https://github.com/Lawstronaut-FZCO/lawstronaut-mcp",
+      "author": "Lawstronaut",
+      "keywords": [
+        "legal",
+        "regulations",
+        "legal database",
+        "legal-research",
+        "legislation",
+        "case-law"
       ]
     },
     {

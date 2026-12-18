@@ -2,6 +2,21 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2026-12-18 — partner marketplace sweep (155 listed, 0 held; +11 partner plugins)
+
+Data-only sweep adding 11 verified `antigravity-plugins-partners` plugins from the 2026-12-18 Marketplace diff (`capture_date` remains `2026-12-15` pending the separate `GOOGLE_OFFICIAL` allowlist PR for official plugins; `last_updated` set to `December 18, 2026`):
+
+- **Added (11 partner plugins):**
+  - `Cloud and Deployment` (+1 → 9): **Tiiny Host** (`tiiny-host`)
+  - `Design and Creative` (+3 → 13): **Designkit** (`designkit`), **Framer** (`framer`), **Mint** (`mint`)
+  - `Developer Tools` (+4 → 29): **Algolia DocSearch** (`algolia-docsearch`), **Learnosity Build Aide** (`learnosity-build-aide`), **Matrixify** (`matrixify`), **Mozark** (`mozark`)
+  - `Legal` (+3 → 22): **Alizé** (`alize`), **GC AI** (`gc-ai`), **Lawstronaut Legal Research** (`lawstronaut`)
+- **Surface parity:** The `alize` API-vs-docs mismatch reported in Issue #5 has resolved upstream; `alize` appears on both `api/marketplace` and `docs/marketplace.md`.
+- **Verification:** All 11 partner homepages and repositories returned strict-TLS HTTP `200` (with browser UA for `help.learnosity.com` and `curl` for `matrixify.app`) and passed `name_url_check.py` with 0 flagged domains.
+- **Deferred (one concern per PR):** The 7 new `antigravity-plugins-official` plugins (`earth-science`, `human-robot-interaction`, `robotics-hardware-design`, `robotics-overview`, `robotics-planning-and-control`, `robotics-simulation`, `stitch`) and the two-surface removal of `robotics` require updating `GOOGLE_OFFICIAL` in `scripts/generate_readme.py` and are handled in a separate allowlist branch (`fix/google-official-allowlist-2026-12-18`).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `.github/lint/node_modules/.bin/awesome-lint`, and `bash scripts/lint_category_pages.sh` all pass.
+
 ## 2026-12-15 — security hardening for web directory, Pages workflow, and tooling (144 listed, 0 held, unchanged)
 
 Security and tooling hardening (no change to `data/plugins.json`, `README.md`, or `site-data/`):
