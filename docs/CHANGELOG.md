@@ -2,6 +2,14 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2027-01-01 — render removed and renamed plugins in web directory Changelog view
+
+Frontend fix in `site/app.js` and `site/styles.css` (no change to `data/`, `README.md`, or `site-data/`):
+
+- **Changelog rendering:** `renderChanges()` now renders `removed` entries as non-interactive pills (`− <id>`) and `renamed` entries (`from → to`, clickable when the target is listed), groups mixed updates with `Added` / `Removed` / `Renamed` labels, and renders retired IDs in historical `added` lists (such as `robotics` on `2026-12-15`) as non-clickable muted pills instead of broken jump buttons.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `.github/lint/node_modules/.bin/awesome-lint`, `bash scripts/lint_category_pages.sh`, and `node --check site/app.js` all pass.
+
 ## 2027-01-01 — handle featured-subset `docs/marketplace.md` parity in `feed_diff.py`
 
 Tooling update in `scripts/feed_diff.py` (no change to `data/`, `README.md`, or `site-data/`):
