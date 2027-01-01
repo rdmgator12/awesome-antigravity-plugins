@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "December 18, 2026",
+    "last_updated": "January 1, 2027",
     "capture_date": "2026-12-18",
     "render": {
       "category_counts": true,
@@ -3448,6 +3448,254 @@
       "use_case": "Checking multi-engine malware verdicts for a suspicious hash, pivoting on passive DNS records for a phishing domain, or enriching IOCs during alert triage.",
       "repository": "https://github.com/VirusTotal/virustotal-mcp",
       "author": "VirusTotal"
+    },
+    {
+      "name": "Bigdata.com",
+      "plugin_id": "bigdata-com",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://docs.bigdata.com/mcp-reference/plugins/bigdata-com",
+      "category": "Marketing and Business",
+      "description": "Delivers cited financial research across companies, sectors, countries, and macro markets from RavenPack licensed data.",
+      "use_case": "Pulling cited earnings takeaways for a public company, comparing valuation multiples across sector peers, or tracking macroeconomic risk themes on a watchlist.",
+      "repository": "https://github.com/Bigdata-com/bigdata-plugins-marketplace",
+      "author": "RavenPack",
+      "keywords": [
+        "bigdata",
+        "ravenpack",
+        "finance",
+        "stocks",
+        "companies",
+        "sectors",
+        "markets",
+        "watchlist",
+        "earnings",
+        "valuation",
+        "comps",
+        "thesis"
+      ]
+    },
+    {
+      "name": "Bright Data",
+      "plugin_id": "bright-data",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://docs.brightdata.com/products/mcp-server/overview",
+      "category": "Developer Tools",
+      "description": "Searches the live web and fetches up to five public pages per call as clean markdown through the Bright Data MCP server.",
+      "use_case": "Running a live web search for technical references, converting multiple public documentation pages into clean markdown in one batch, or gathering current vendor specs during research.",
+      "repository": "https://github.com/brightdata/brightdata-antigravity-plugin",
+      "author": "Bright Data",
+      "keywords": [
+        "web-search",
+        "web-scraping",
+        "web-fetch",
+        "search-results",
+        "markdown",
+        "research",
+        "mcp",
+        "bright-data"
+      ]
+    },
+    {
+      "name": "Clarivate IPOne",
+      "plugin_id": "ipone",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://ipone.clarivate.com/trademarks/mcp/docs",
+      "category": "Legal",
+      "description": "Searches global trademark registers, patent databases, and intellectual property litigation records across Clarivate CompuMark, Derwent, and Darts-IP.",
+      "use_case": "Screening a proposed brand name against global trademark registers, querying Derwent patent records for prior art, or reviewing IP litigation history in Darts-IP.",
+      "repository": "https://github.com/clarivate/clarivate-ipone-antigravity-plugin",
+      "author": "Clarivate",
+      "keywords": [
+        "ipone",
+        "trademarks",
+        "patents",
+        "litigation",
+        "compumark",
+        "derwent",
+        "darts-ip"
+      ]
+    },
+    {
+      "name": "Datasite",
+      "plugin_id": "datasite",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://www.datasite.com/",
+      "category": "Legal",
+      "description": "Connects Antigravity to Datasite virtual data rooms to discover deal rooms, search permitted documents, review Q&A, and support M&A workflows under existing access controls.",
+      "use_case": "Searching permitted due-diligence filings inside an active deal room, triaging open buyer Q&A items, or auditing contract folders during an M&A review.",
+      "repository": "https://github.com/DatasiteAI/datasite-antigravity-plugin",
+      "author": "Datasite",
+      "keywords": [
+        "m&a",
+        "due diligence",
+        "legal",
+        "virtual data room",
+        "contracts",
+        "document search"
+      ]
+    },
+    {
+      "name": "DeepJudge",
+      "plugin_id": "deepjudge",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://www.deepjudge.ai/",
+      "category": "Legal",
+      "description": "Searches internal law-firm documents, reads source material, and runs legal research tasks through DeepJudge.",
+      "use_case": "Locating prior matter work product across internal firm repositories, inspecting original source clauses, or running precedent-grounded legal research.",
+      "author": "DeepJudge"
+    },
+    {
+      "name": "Juro contracts",
+      "plugin_id": "juro-contracts",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "productivity",
+      "marker": null,
+      "url": "https://juro.com/",
+      "category": "Legal",
+      "description": "Searches, summarizes, and answers questions about contracts in a Juro repository while supporting template creation, metadata updates, and document uploads and downloads.",
+      "use_case": "Summarizing key renewal and liability terms across stored agreements, creating a new contract from an approved Juro template, or updating contract fields and attachments.",
+      "author": "Juro",
+      "keywords": [
+        "juro",
+        "contracts",
+        "legal",
+        "clm",
+        "contract-management"
+      ]
+    },
+    {
+      "name": "Laurel",
+      "plugin_id": "laurel",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://github.com/pinginc/antigravity-plugin",
+      "category": "Marketing and Business",
+      "description": "Records work activity and surfaces timekeeping insights for legal and accounting billing workflows through Laurel.",
+      "use_case": "Logging billable work blocks from an active session, reviewing daily time entries across client matters, or summarizing weekly utilization insights.",
+      "repository": "https://github.com/pinginc/antigravity-plugin",
+      "author": "Laurel",
+      "keywords": [
+        "timekeeping",
+        "legal",
+        "accounting",
+        "billing",
+        "laurel"
+      ]
+    },
+    {
+      "name": "LegalZoom",
+      "plugin_id": "legalzoom",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://www.legalzoom.com/",
+      "category": "Legal",
+      "description": "Researches legal topics, compares business structures, explores LLC formation packages, and connects users with licensed LegalZoom attorneys via MCP.",
+      "use_case": "Comparing LLC and corporation structures for a new venture, reviewing state formation package options, or initiating a consultation with a licensed LegalZoom attorney.",
+      "repository": "https://github.com/legalzoom/antigravity-plugin",
+      "author": "LegalZoom",
+      "keywords": [
+        "legalzoom",
+        "legal",
+        "attorney",
+        "llc",
+        "business-formation"
+      ]
+    },
+    {
+      "name": "Lloyd by The L Suite",
+      "plugin_id": "lloyd",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://github.com/TechGC/antigravity-plugin-lsuite",
+      "category": "Legal",
+      "description": "Provides in-house counsel with source-linked peer intelligence and Word contract redlines combining internal positions with L Suite peer practices.",
+      "use_case": "Drafting NDA redlines grounded in internal playbook positions, checking how L Suite general counsel peers handled a commercial clause, or reviewing cited community threads.",
+      "repository": "https://github.com/TechGC/antigravity-plugin-lsuite",
+      "author": "The L Suite",
+      "keywords": [
+        "legal",
+        "in-house",
+        "general-counsel",
+        "contracts",
+        "nda",
+        "redline",
+        "legal-ops"
+      ]
+    },
+    {
+      "name": "NetDocuments",
+      "plugin_id": "netdocuments",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://www.netdocuments.com/",
+      "category": "Legal",
+      "description": "Searches, reads, and organizes documents stored in NetDocuments from Antigravity using signed-in user permissions.",
+      "use_case": "Retrieving matter documents from a NetDocuments workspace, reading stored agreements for review, or organizing client files under existing DMS permissions.",
+      "repository": "https://github.com/NetDocuments/netdocuments-google-antigravity-plugin",
+      "author": "NetDocuments",
+      "keywords": [
+        "netdocuments",
+        "legal",
+        "document-management",
+        "dms",
+        "mcp"
+      ]
+    },
+    {
+      "name": "Perplexity API",
+      "plugin_id": "perplexity",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "developer-tools",
+      "marker": null,
+      "url": "https://docs.perplexity.ai/docs/getting-started/integrations/antigravity",
+      "category": "Developer Tools",
+      "description": "Searches the live web, fetches known URLs, and returns cited answers, step-by-step reasoning, and deep research through Perplexity's hosted MCP server and skill.",
+      "use_case": "Checking current API behavior with cited web sources, fetching a specific specification URL into context, or running multi-step deep research on an engineering tradeoff.",
+      "repository": "https://github.com/perplexityai/antigravity-plugin",
+      "author": "Perplexity AI",
+      "keywords": [
+        "perplexity",
+        "search",
+        "web-search",
+        "context",
+        "research",
+        "reasoning",
+        "citations",
+        "mcp"
+      ]
+    },
+    {
+      "name": "Relativity aiR",
+      "plugin_id": "relativity",
+      "marketplace": "antigravity-plugins-partners",
+      "shelf": "business",
+      "marker": null,
+      "url": "https://github.com/relativitydev/relativity-antigravity-plugin",
+      "category": "Legal",
+      "description": "Connects Antigravity to a Relativity aiR instance via the Relativity MCP server to search and manage workspaces, matters, users, and usage reports under signed-in permissions.",
+      "use_case": "Searching active eDiscovery workspaces and matters, checking user access across a litigation workspace, or pulling Relativity usage reports.",
+      "repository": "https://github.com/relativitydev/relativity-antigravity-plugin",
+      "author": "Relativity",
+      "keywords": [
+        "relativity",
+        "ediscovery",
+        "legal",
+        "mcp"
+      ]
     }
   ],
   "held": []
