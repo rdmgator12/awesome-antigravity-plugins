@@ -2,6 +2,19 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2027-01-01 — partner marketplace sweep (173 listed, 0 held; +12 partner plugins)
+
+Data-only sweep adding 12 verified `antigravity-plugins-partners` plugins from the 2027-01-01 Marketplace diff (`capture_date` remains `2026-12-18` pending the separate `GOOGLE_OFFICIAL` allowlist PR for the 4 new official plugins; `last_updated` set to `January 1, 2027`):
+
+- **Added (12 partner plugins):**
+  - `Developer Tools` (+2 → 31): **Bright Data** (`bright-data`), **Perplexity API** (`perplexity`)
+  - `Legal` (+8 → 30): **Clarivate IPOne** (`ipone`), **Datasite** (`datasite`), **DeepJudge** (`deepjudge`), **Juro contracts** (`juro-contracts`), **LegalZoom** (`legalzoom`), **Lloyd by The L Suite** (`lloyd`), **NetDocuments** (`netdocuments`), **Relativity aiR** (`relativity`)
+  - `Marketing and Business` (+2 → 17): **Bigdata.com** (`bigdata-com`), **Laurel** (`laurel`)
+- **URL verification & fallbacks:** All 12 canonical URLs and attached repositories returned strict-TLS HTTP `200` and passed `name_url_check.py` with 0 flagged domains. `lloyd` links its verified official repository (`https://github.com/TechGC/antigravity-plugin-lsuite`) because `https://www.lsuite.co/` returned HTTP `403`; `relativity` links its verified official repository (`https://github.com/relativitydev/relativity-antigravity-plugin`) because `https://help.relativity.com/RelativityaiR/Content/Relativity/MCP/Google_Gemini.htm` failed strict TLS (self-signed certificate in chain); `deepjudge` omits API homepage/repository and links verified `https://www.deepjudge.ai/`.
+- **Deferred (one concern per PR):** The 4 new `antigravity-plugins-official` plugins (`blender`, `boost`, `deep-review`, `github`) require updating `GOOGLE_OFFICIAL` in `scripts/generate_readme.py` and are handled in a separate allowlist PR.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, `.github/lint/node_modules/.bin/awesome-lint`, `bash scripts/lint_category_pages.sh`, and `node --check site/app.js` all pass.
+
 ## 2026-12-18 — second Splice (`Design, verify, and share a live web prototype`)
 
 Added the second curated Splice in `docs/stacks/2026-12-18-design-verify-share-prototype.md` highlighting three newly listed December 18 plugins alongside `Chrome DevTools` (**Stitch Design**, **Algolia DocSearch**, **Chrome DevTools**, and **Tiiny Host**), and regenerated `README.md` (featured Splice callout) and `site-data/stacks.json`. Catalog counts unchanged (`161` listed, `0` held).

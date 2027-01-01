@@ -184,6 +184,25 @@
         "robotics"
       ],
       "renamed": []
+    },
+    {
+      "date": "2027-01-01",
+      "added": [
+        "bigdata-com",
+        "bright-data",
+        "clarivate-ipone",
+        "datasite",
+        "deepjudge",
+        "juro-contracts",
+        "laurel",
+        "legalzoom",
+        "lloyd-by-the-l-suite",
+        "netdocuments",
+        "perplexity-api",
+        "relativity-air"
+      ],
+      "removed": [],
+      "renamed": []
     }
   ]
 }
