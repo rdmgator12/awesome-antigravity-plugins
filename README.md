@@ -21,13 +21,13 @@ This list is synced weekly against both the Marketplace JSON API and Marketplace
 > This is an independent, community-maintained directory. Not affiliated with, endorsed by, or sponsored by Google LLC. "Google" and "Antigravity" are the property of Google LLC. Each plugin and trademark belongs to its respective owner.
 
 > [!TIP]
-> ### Splice — December 18, 2026
+> ### Splice — January 1, 2027
 >
 > Each sweep can feature a Splice: a real workflow combining several Antigravity plugins for one job. Past Splices are archived in [docs/stacks](docs/stacks/); sweep history lives in the [changelog](docs/CHANGELOG.md).
 >
-> **Design, verify, and share a live web prototype** — Stitch Design *(new)* · Algolia DocSearch *(new)* · Chrome DevTools · Tiiny Host *(new)* · running in **Antigravity**
+> **Verify a technical report and ship the repo PR** — Deep Review *(new)* · Perplexity API *(new)* · Boost *(new)* · GitHub *(new)* · running in **Antigravity**
 >
-> A product engineer taking a rough interface idea to a shareable prototype in one session: generate UI screens, a portable DESIGN.md design system, and starter frontend code on the canvas in Stitch Design, verify current framework and API details against cited public docs with Algolia DocSearch while wiring up the components, inspect live layout, console errors, and accessibility locally in Chrome DevTools, and publish the built static bundle to a shareable link with Tiiny Host for stakeholder feedback. Three new December arrivals plus Chrome DevTools covering visual design, live docs, browser QA, and instant static sharing without leaving the workspace. Status: composed, not yet field-tested end to end. If you run this workflow on a real prototype, open a Field Report issue (see CONTRIBUTING).
+> A research engineer preparing a benchmark paper and its companion code release in one session: inspect reviewer margin comments and PDF bounding-box highlights in Deep Review while repairing broken citations, cross-check newly published literature and live specification URLs with Perplexity API, run a structured Solve-Verify Loop with Boost to catch quantitative or test-suite regressions across the deliverable, and review pull requests, triage open issues, and verify CI workflow logs with GitHub before merging. Four January arrivals spanning manuscript critique, cited web verification, adversarial QA, and repository release checks in one workspace. Status: composed, not yet field-tested end to end. If you run this workflow on a real paper or release, open a Field Report issue (see CONTRIBUTING).
 
 ---
 
