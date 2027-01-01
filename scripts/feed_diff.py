@@ -167,8 +167,13 @@ def diff_catalog(api_plugins, docs_ids, data):
             if pid == entry["plugin_id"] and not entry.get("alternate_plugin_ids") and entry["name"] != clean(p.get("name")):
                 metadata_drift.append((entry["name"], pid, "name", entry["name"], clean(p.get("name"))))
             feed_repo = clean(p.get("repository")).removesuffix(".git")
-            if feed_repo and entry.get("repository") and normalized_url(feed_repo) != normalized_url(entry["repository"]):
-                metadata_drift.append((entry["name"], pid, "repository", entry.get("repository"), feed_repo))
+            if feed_repo and (
+                not entry.get("repository")
+                or normalized_url(feed_repo) != normalized_url(entry["repository"])
+            ):
+                metadata_drift.append(
+                    (entry["name"], pid, "repository", entry.get("repository") or "(none)", feed_repo)
+                )
         elif pid in held_pid_map:
             held_in_api.append(p)
         else:
@@ -503,6 +508,18 @@ def selftest():
     assert "docs only" in subset_report
     assert "in docs, missing in API" in subset_report
     print("  ok  featured-subset docs mode omits API-only noise while preserving docs-only and two-surface checks")
+
+    # Verify newly added upstream repository URL on a listed entry lacking repository is flagged
+    assert res["metadata_drift"] == [], res["metadata_drift"]
+    repo_added_api = [
+        {**p, "repository": "https://github.com/solve/antigravity-plugin"} if p["pluginId"] == "solve-us" else p
+        for p in api_plugins
+    ]
+    repo_added_res = diff_catalog(repo_added_api, docs_ids, base_data)
+    assert repo_added_res["metadata_drift"] == [
+        ("Solve Intelligence", "solve-us", "repository", "(none)", "https://github.com/solve/antigravity-plugin")
+    ], repo_added_res["metadata_drift"]
+    print("  ok  newly added upstream repository URL is flagged as metadata drift")
     print("  self-test passed")
 
 
