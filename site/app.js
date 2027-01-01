@@ -897,7 +897,88 @@ function renderChanges() {
   els.changesCount.textContent = `${list.length} dated update${list.length === 1 ? "" : "s"}`;
   els.changesContainer.replaceChildren(
     ...list.map((ch) => {
-      const summary = `${ch.added.length} added · ${ch.removed.length} removed · ${ch.renamed.length} renamed`;
+      const added = ch.added || [];
+      const removed = ch.removed || [];
+      const renamed = ch.renamed || [];
+      const summary = `${added.length} added · ${removed.length} removed · ${renamed.length} renamed`;
+      const showLabels = removed.length > 0 || renamed.length > 0;
+
+      const addedPills = added.map((id) => {
+        const p = state.pluginsById.get(id);
+        if (p) {
+          return el("button", {
+            type: "button",
+            class: "change-pill",
+            text: p.name,
+            onClick: () => jumpToPlugin(id),
+          });
+        }
+        return el("span", {
+          class: "change-pill change-pill-static",
+          title: "No longer listed in the current catalog",
+          text: id,
+        });
+      });
+
+      const removedPills = removed.map((id) =>
+        el("span", {
+          class: "change-pill change-pill-removed",
+          title: "Removed from the catalog",
+          text: `− ${id}`,
+        })
+      );
+
+      const renamedPills = renamed.map((r) => {
+        const p = state.pluginsById.get(r.to);
+        const label = `${r.from} → ${p ? p.name : r.to}`;
+        if (p) {
+          return el("button", {
+            type: "button",
+            class: "change-pill change-pill-renamed",
+            text: label,
+            onClick: () => jumpToPlugin(r.to),
+          });
+        }
+        return el("span", {
+          class: "change-pill change-pill-renamed change-pill-static",
+          text: label,
+        });
+      });
+
+      const sections = [];
+      if (addedPills.length) {
+        sections.push(
+          showLabels
+            ? el(
+                "div",
+                { class: "change-group" },
+                el("h3", { class: "change-group-label", text: "Added" }),
+                el("div", { class: "change-pills" }, ...addedPills)
+              )
+            : el("div", { class: "change-pills" }, ...addedPills)
+        );
+      }
+      if (removedPills.length) {
+        sections.push(
+          el(
+            "div",
+            { class: "change-group" },
+            el("h3", { class: "change-group-label", text: "Removed" }),
+            el("div", { class: "change-pills" }, ...removedPills)
+          )
+        );
+      }
+      if (renamedPills.length) {
+        sections.push(
+          el(
+            "div",
+            { class: "change-group" },
+            el("h3", { class: "change-group-label", text: "Renamed" }),
+            el("div", { class: "change-pills" }, ...renamedPills)
+          )
+        );
+      }
+
       return el(
         "article",
         { class: "change-block" },
@@ -907,21 +988,7 @@ function renderChanges() {
           el("h2", { text: ch.date }),
           el("span", { class: "meta-pill", text: summary })
         ),
-        ch.added.length
-          ? el(
-              "div",
-              { class: "change-pills" },
-              ...ch.added.map((id) => {
-                const p = state.pluginsById.get(id);
-                return el("button", {
-                  type: "button",
-                  class: "change-pill",
-                  text: p ? p.name : id,
-                  onClick: () => jumpToPlugin(id),
-                });
-              })
-            )
-          : null
+        ...sections
       );
     })
   );

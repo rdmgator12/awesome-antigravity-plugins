@@ -1125,6 +1125,56 @@ button, input, select {
   color: var(--accent);
 }
 
+.change-group {
+  margin-top: 10px;
+}
+
+.change-group-label {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.change-group .change-pills {
+  margin-top: 0;
+}
+
+.change-pill-static {
+  cursor: default;
+  color: var(--ink-muted);
+}
+
+.change-pill-static:hover {
+  border-color: var(--border);
+  color: var(--ink-muted);
+}
+
+.change-pill-removed {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-ink);
+  cursor: default;
+}
+
+.change-pill-removed:hover {
+  border-color: var(--err-border);
+  color: var(--err-ink);
+}
+
+.change-pill-renamed {
+  background: var(--accent-soft);
+  border-color: var(--badge-g-border);
+  color: var(--accent-ink);
+}
+
+.change-pill-renamed:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Buttons, Alerts, Empty, Skeleton */
 .btn-primary,
 .btn-secondary {
