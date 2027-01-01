@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2027-01-01 — handle featured-subset `docs/marketplace.md` parity in `feed_diff.py`
+
+Tooling update in `scripts/feed_diff.py` (no change to `data/`, `README.md`, or `site-data/`):
+
+- **Featured-subset detection:** When `docs/marketplace.md` yields fewer than half as many plugin deep links as the Marketplace API (`docs_is_subset = bool(docs_ids) and len(api_by_key) > 2 * len(docs_ids)`), the summary labels the Docs line `(featured subset; API is full catalog)` and Section 6 omits expected API-only rows while emitting an explanatory note and continuing to report any `docs only` / `in docs, missing in API` discrepancies.
+- **Two-surface removal rule unchanged:** Removals still require absence from both `api/marketplace` and `docs/marketplace.md`, and full two-way parity reporting remains intact whenever the Docs surface holds at least half the API catalog.
+- **Tests:** Added a `--selftest` case covering featured-subset mode (`10` API vs. `2` docs links, verifying `docs_is_subset`, preserved two-surface removal detection, omitted API-only rows, and retained docs-only discrepancies).
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, live `python3 scripts/feed_diff.py`, `.github/lint/node_modules/.bin/awesome-lint`, `bash scripts/lint_category_pages.sh`, and `node --check site/app.js` all pass.
+
 ## 2027-01-01 — third Splice (`Verify a technical report and ship the repo PR`)
 
 Added the third curated Splice in `docs/stacks/2027-01-01-verify-research-and-ship-a-pr.md` highlighting four newly listed January 1 plugins (**Deep Review**, **Perplexity API**, **Boost**, and **GitHub**), and regenerated `README.md` (featured Splice callout) and `site-data/stacks.json`. Catalog counts unchanged (`177` listed, `0` held).

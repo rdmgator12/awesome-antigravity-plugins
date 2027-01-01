@@ -189,6 +189,7 @@ def diff_catalog(api_plugins, docs_ids, data):
 
     api_only_keys = sorted(set(api_by_key) - docs_ids)
     docs_only_keys = sorted(docs_ids - set(api_by_key))
+    docs_is_subset = bool(docs_ids) and len(api_by_key) > 2 * len(docs_ids)
 
     return {
         "new_in_api": new_in_api,
@@ -199,6 +200,7 @@ def diff_catalog(api_plugins, docs_ids, data):
         "metadata_drift": metadata_drift,
         "api_only_keys": api_only_keys,
         "docs_only_keys": docs_only_keys,
+        "docs_is_subset": docs_is_subset,
     }
 
 
@@ -221,7 +223,8 @@ def build_report(api_plugins, docs_ids, data, cap, today=None):
         f"- Marketplace API: **{len(api_plugins)}** plugins ("
         + ", ".join(f"{md_cell(k, 40)} {v}" for k, v in sorted(mps.items()))
         + ")",
-        f"- Marketplace Docs: **{len(docs_ids)}** plugin deep links",
+        f"- Marketplace Docs: **{len(docs_ids)}** plugin deep links"
+        + (" (featured subset; API is full catalog)" if res["docs_is_subset"] else ""),
         f"- Shelves: " + ", ".join(f"{md_cell(k, 30)} {v}" for k, v in sorted(shelves.items())),
         f"- List: **{len(data['plugins'])}** listed + **{len(data.get('held', []))}** held "
         f"(capture date `{data['meta']['capture_date']}`)",
@@ -295,15 +298,31 @@ def build_report(api_plugins, docs_ids, data, cap, today=None):
     )
 
     lines += ["## 6. Surface Parity (API vs Docs)", ""]
-    parity_rows = [
-        (md_cell(n, 45), md_cell(p, 35), md_cell(w, 20)) for n, p, w in res["single_surface"]
-    ] + [
-        (md_cell(mp, 35), md_cell(pid, 35), md_cell("in API, missing in docs", 30))
-        for mp, pid in res["api_only_keys"]
-    ] + [
-        (md_cell(mp, 35), md_cell(pid, 35), md_cell("in docs, missing in API", 30))
-        for mp, pid in res["docs_only_keys"]
-    ]
+    if res["docs_is_subset"]:
+        lines += [
+            f"_Note: `docs/marketplace.md` currently embeds only {len(docs_ids)} featured plugin deep links "
+            f"(vs. {len(api_plugins)} in the Marketplace API); omitting {len(res['api_only_keys'])} expected "
+            "API-only rows and reporting only docs-only discrepancies below._",
+            "",
+        ]
+        parity_rows = [
+            (md_cell(n, 45), md_cell(p, 35), md_cell(w, 20))
+            for n, p, w in res["single_surface"]
+            if w == "docs only"
+        ] + [
+            (md_cell(mp, 35), md_cell(pid, 35), md_cell("in docs, missing in API", 30))
+            for mp, pid in res["docs_only_keys"]
+        ]
+    else:
+        parity_rows = [
+            (md_cell(n, 45), md_cell(p, 35), md_cell(w, 20)) for n, p, w in res["single_surface"]
+        ] + [
+            (md_cell(mp, 35), md_cell(pid, 35), md_cell("in API, missing in docs", 30))
+            for mp, pid in res["api_only_keys"]
+        ] + [
+            (md_cell(mp, 35), md_cell(pid, 35), md_cell("in docs, missing in API", 30))
+            for mp, pid in res["docs_only_keys"]
+        ]
     lines += table(("Plugin / Marketplace", "Plugin ID", "Status"), parity_rows, cap)
     return "\n".join(lines).rstrip() + "\n"
 
@@ -446,6 +465,44 @@ def selftest():
     capped = fit_issue(big_api, docs_ids, base_data, today="2026-12-15", max_rows=100, limit=12_000)
     assert len(capped.encode("utf-8")) <= 12_000 and "more rows" in capped
     print("  ok  oversized report halves rows to stay within GitHub issue body limit")
+
+    # Verify featured-subset docs mode suppresses expected API-only noise while keeping docs-only & two-surface checks
+    subset_api = [
+        {
+            "pluginId": f"api-only-{i}",
+            "marketplace": "antigravity-plugins-partners",
+            "shelf": "developer-tools",
+            "name": f"API Plugin {i}",
+        }
+        for i in range(8)
+    ] + [
+        {
+            "pluginId": "firebase",
+            "marketplace": "antigravity-plugins-official",
+            "shelf": "build-with-google",
+            "name": "Firebase",
+        },
+        {
+            "pluginId": "solve-us",
+            "marketplace": "antigravity-plugins-partners",
+            "shelf": "developer-tools",
+            "name": "Solve Intelligence (US)",
+        },
+    ]
+    subset_docs = {
+        ("antigravity-plugins-official", "firebase"),
+        ("antigravity-plugins-partners", "docs-only"),
+    }
+    subset_res = diff_catalog(subset_api, subset_docs, base_data)
+    assert subset_res["docs_is_subset"] is True, subset_res["docs_is_subset"]
+    assert [e["plugin_id"] for e in subset_res["removals"]] == ["gone-everywhere"], subset_res["removals"]
+    subset_report = build_report(subset_api, subset_docs, base_data, cap=100, today="2027-01-01")
+    assert "(featured subset; API is full catalog)" in subset_report
+    assert "api only" not in subset_report
+    assert "in API, missing in docs" not in subset_report
+    assert "docs only" in subset_report
+    assert "in docs, missing in API" in subset_report
+    print("  ok  featured-subset docs mode omits API-only noise while preserving docs-only and two-surface checks")
     print("  self-test passed")
 
 
