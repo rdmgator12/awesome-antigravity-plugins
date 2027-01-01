@@ -1,7 +1,7 @@
 {
   "meta": {
     "last_updated": "January 1, 2027",
-    "capture_date": "2026-12-18",
+    "capture_date": "2027-01-01",
     "render": {
       "category_counts": true,
       "subcategory_headings": true,
@@ -3696,6 +3696,73 @@
         "legal",
         "mcp"
       ]
+    },
+    {
+      "name": "Blender",
+      "plugin_id": "blender",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://antigravity.google/docs/marketplace/?plugin=blender",
+      "category": "Build with Google",
+      "description": "Connects to the official Blender Lab MCP server to inspect, create, and edit 3D scenes in Blender.",
+      "use_case": "Inspecting object hierarchy and materials in an open Blender scene, generating parametric 3D geometry via MCP, or adjusting lighting and camera angles.",
+      "author": "Google LLC"
+    },
+    {
+      "name": "Boost",
+      "plugin_id": "boost",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://antigravity.google/docs/marketplace/?plugin=boost",
+      "category": "Build with Google",
+      "description": "Runs a structured Solve-Verify Loop for complex engineering, scientific computing, data analysis, and document deliverables.",
+      "use_case": "Running adversarial verification on a numerical simulation, stress-testing a multi-file refactor before handoff, or auditing quantitative tables in a technical report.",
+      "author": "Google LLC",
+      "keywords": [
+        "boost",
+        "solve-verify",
+        "verification",
+        "multi-agent",
+        "adversarial-qa",
+        "testing",
+        "engineering"
+      ]
+    },
+    {
+      "name": "Deep Review",
+      "plugin_id": "deep-review",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://research.google/deepreview",
+      "category": "Build with Google",
+      "description": "Provides an interactive manuscript and margin-comments viewer inside Antigravity with PDF bounding-box highlights, citation repair, live follow-up chat, and safe manuscript revisions.",
+      "use_case": "Auditing peer-review margin comments anchored to PDF bounding boxes, repairing broken bibliography citations, or drafting bounded revisions to a research manuscript.",
+      "author": "Google Research",
+      "keywords": [
+        "deep-review",
+        "peer-review",
+        "manuscript",
+        "academic-writing",
+        "research",
+        "citations",
+        "google-drive",
+        "google-docs"
+      ]
+    },
+    {
+      "name": "GitHub",
+      "plugin_id": "github",
+      "marketplace": "antigravity-plugins-official",
+      "shelf": "build-with-google",
+      "marker": "G",
+      "url": "https://antigravity.google/docs/marketplace/?plugin=github",
+      "category": "Build with Google",
+      "description": "Reviews pull requests, triages issues, debugs GitHub Actions runs, and calls the GitHub API through the official gh CLI setup.",
+      "use_case": "Inspecting failing GitHub Actions logs for a pull request, triaging newly opened issue reports, or querying repository metadata through the GitHub API.",
+      "author": "Google"
     }
   ],
   "held": []
