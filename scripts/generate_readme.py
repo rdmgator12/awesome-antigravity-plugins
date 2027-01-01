@@ -138,10 +138,13 @@ BLANK = {0x2800, 0xFFFC, 0x16FE4, 0x1D159}
 # Official Google plugins published in antigravity-plugins-official (carry marker "G").
 GOOGLE_OFFICIAL = {
     "android-cli-plugin",
+    "blender",
+    "boost",
     "cad",
     "chemistry",
     "chrome-devtools-plugin",
     "data-agent-kit-plugin",
+    "deep-review",
     "earth-science",
     "egm",
     "firebase",
@@ -151,6 +154,7 @@ GOOGLE_OFFICIAL = {
     "gdrive",
     "gemini-api",
     "genomics",
+    "github",
     "gmail",
     "google-antigravity-sdk",
     "google-cloud-developer",

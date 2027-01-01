@@ -2,6 +2,16 @@
 
 Counting convention: **listed** = entries in category sections; **held** = rows in Held for Verification; **tracked** = listed + held. Regional pairs sharing one vendor homepage and identical functionality are folded into one listing with both Marketplace plugin IDs preserved in `data/plugins.json` and `site-data/`.
 
+## 2027-01-01 — GOOGLE_OFFICIAL allowlist update and official marketplace sync (177 listed, 0 held; covers all 178 live Marketplace plugins)
+
+Maintainer allowlist update in `scripts/generate_readme.py` (`GOOGLE_OFFICIAL`) paired with the corresponding `antigravity-plugins-official` catalog additions (`capture_date` updated to `2027-01-01`):
+
+- **`GOOGLE_OFFICIAL` allowlist (`scripts/generate_readme.py`):** Added `blender`, `boost`, `deep-review`, and `github` (35 → 39 official plugins total). No validation rules or selftests weakened.
+- **Added (4 official plugins in `Build with Google`, 23 → 27):** **Blender** (`blender`), **Boost** (`boost`), **Deep Review** (`deep-review`), and **GitHub** (`github`).
+- **Live surface status:** `https://antigravity.google/api/marketplace` reports **178** plugins (`antigravity-plugins-official` 39, `antigravity-plugins-partners` 139; `solve-us`/`solve-eu` remain folded into one listing, giving 177 listed entries and 0 held), with `0` candidate adds, `0` two-surface removals, `0` marker drift, and `0` metadata drift. `https://antigravity.google/docs/marketplace.md` now statically embeds 12 featured plugin cards; handling that featured-subset parity output in `scripts/feed_diff.py` is deferred to a separate tooling PR.
+
+**Checked.** `generate_readme.py --selftest` and `--check`, `export_site_data.py --selftest` and `--check`, `name_url_check.py --selftest`, `feed_diff.py --selftest`, live `python3 scripts/feed_diff.py` (0 candidate adds, 0 removals, 0 drift), `.github/lint/node_modules/.bin/awesome-lint`, `bash scripts/lint_category_pages.sh`, and `node --check site/app.js` all pass.
+
 ## 2027-01-01 — partner marketplace sweep (173 listed, 0 held; +12 partner plugins)
 
 Data-only sweep adding 12 verified `antigravity-plugins-partners` plugins from the 2027-01-01 Marketplace diff (`capture_date` remains `2026-12-18` pending the separate `GOOGLE_OFFICIAL` allowlist PR for the 4 new official plugins; `last_updated` set to `January 1, 2027`):
